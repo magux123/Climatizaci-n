@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101d35">
+  <title>ClimaAgenda | Mis trabajos</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">ORGANIZÁ TU TRABAJO</p>
+        <h1>Clima<span>Agenda</span></h1>
+      </div>
+      <button class="today-btn" id="todayBtn" type="button">Hoy</button>
+    </header>
+
+    <main>
+      <section class="date-heading">
+        <div>
+          <p class="eyebrow" id="viewEyebrow">AGENDA DEL DÍA</p>
+          <h2 id="dateTitle">Hoy</h2>
+          <p class="muted" id="dateSubtitle"></p>
+        </div>
+        <button class="icon-btn" id="prevBtn" aria-label="Período anterior">‹</button>
+        <button class="icon-btn" id="nextBtn" aria-label="Período siguiente">›</button>
+      </section>
+
+      <nav class="view-switch" aria-label="Vistas de agenda">
+        <button class="view-tab active" data-view="day" type="button">Día</button>
+        <button class="view-tab" data-view="week" type="button">Semana</button>
+      </nav>
+
+      <section class="summary-row" aria-label="Resumen">
+        <div class="summary-card">
+          <span class="summary-number" id="jobsCount">0</span>
+          <span class="summary-label">Trabajos</span>
+        </div>
+        <div class="summary-card">
+          <span class="summary-number" id="pendingCount">0</span>
+          <span class="summary-label">Pendientes</span>
+        </div>
+        <div class="summary-card">
+          <span class="summary-number" id="doneCount">0</span>
+          <span class="summary-label">Finalizados</span>
+        </div>
+      </section>
+
+      <section id="agendaContent" class="agenda-content"></section>
+    </main>
+
+    <button class="add-button" id="addBtn" type="button"><span>＋</span> Nuevo trabajo</button>
+  </div>
+
+  <dialog id="jobDialog">
+    <form id="jobForm" method="dialog">
+      <div class="dialog-head">
+        <div>
+          <p class="eyebrow">REGISTRO DE SERVICIO</p>
+          <h2 id="dialogTitle">Nuevo trabajo</h2>
+        </div>
+        <button class="close-btn" id="closeDialog" type="button" aria-label="Cerrar">×</button>
+      </div>
+
+      <input type="hidden" id="jobId">
+      <label>Nombre del cliente
+        <input id="client" name="client" type="text" placeholder="Ej. Juan Pérez" required>
+      </label>
+      <div class="form-grid">
+        <label>Teléfono
+          <input id="phone" name="phone" type="tel" placeholder="11 1234-5678">
+        </label>
+        <label>Tipo de trabajo
+          <select id="service" name="service">
+            <option>Instalación</option>
+            <option>Service / mantenimiento</option>
+            <option>Reparación</option>
+            <option>Presupuesto</option>
+            <option>Otro</option>
+          </select>
+        </label>
+      </div>
+      <label>Dirección
+        <input id="address" name="address" type="text" placeholder="Calle, localidad">
+      </label>
+      <div class="form-grid">
+        <label>Fecha
+          <input id="date" name="date" type="date" required>
+        </label>
+        <label>Hora
+          <input id="time" name="time" type="time" required>
+        </label>
+      </div>
+      <div class="form-grid">
+        <label>Precio acordado ($)
+          <input id="price" name="price" type="number" min="0" step="0.01" placeholder="0">
+        </label>
+        <label>Estado
+          <select id="status" name="status">
+            <option value="pending">Pendiente</option>
+            <option value="done">Finalizado</option>
+          </select>
+        </label>
+      </div>
+      <label>Notas
+        <textarea id="notes" name="notes" rows="3" placeholder="Modelo del equipo, materiales, detalles..."></textarea>
+      </label>
+      <div class="form-actions">
+        <button class="delete-btn" id="deleteBtn" type="button" hidden>Eliminar</button>
+        <button class="save-btn" type="submit">Guardar trabajo</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
